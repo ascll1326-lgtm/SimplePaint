@@ -41,11 +41,15 @@
             trbLineWidth = new TrackBar();
             btnOpenFile = new Button();
             btnSaveFile = new Button();
+            panelCanvas = new Panel();
+            btnZoomIn = new Button();
+            btnZoomOut = new Button();
             ((System.ComponentModel.ISupportInitialize)picCanvas).BeginInit();
             gbDiagram.SuspendLayout();
             gbColor.SuspendLayout();
             gbLineWidth.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)trbLineWidth).BeginInit();
+            panelCanvas.SuspendLayout();
             SuspendLayout();
             // 
             // lblAppName
@@ -63,9 +67,10 @@
             // 
             picCanvas.BackColor = Color.White;
             picCanvas.BorderStyle = BorderStyle.FixedSingle;
-            picCanvas.Location = new Point(24, 331);
+            picCanvas.Location = new Point(0, 0);
             picCanvas.Name = "picCanvas";
-            picCanvas.Size = new Size(1432, 620);
+            picCanvas.Size = new Size(1432, 595);
+            picCanvas.SizeMode = PictureBoxSizeMode.StretchImage;
             picCanvas.TabIndex = 1;
             picCanvas.TabStop = false;
             picCanvas.Paint += picCanvas_Paint;
@@ -173,6 +178,7 @@
             btnOpenFile.TabIndex = 5;
             btnOpenFile.Text = "열기";
             btnOpenFile.UseVisualStyleBackColor = false;
+            btnOpenFile.Click += btnOpenFile_Click;
             // 
             // btnSaveFile
             // 
@@ -186,17 +192,50 @@
             btnSaveFile.UseVisualStyleBackColor = false;
             btnSaveFile.Click += btnSaveFile_Click;
             // 
+            // panelCanvas
+            // 
+            panelCanvas.AutoScroll = true;
+            panelCanvas.Controls.Add(picCanvas);
+            panelCanvas.Location = new Point(24, 355);
+            panelCanvas.Name = "panelCanvas";
+            panelCanvas.Size = new Size(1432, 595);
+            panelCanvas.TabIndex = 7;
+            // 
+            // btnZoomIn
+            // 
+            btnZoomIn.BackColor = Color.Silver;
+            btnZoomIn.Location = new Point(1356, 300);
+            btnZoomIn.Name = "btnZoomIn";
+            btnZoomIn.Size = new Size(51, 49);
+            btnZoomIn.TabIndex = 8;
+            btnZoomIn.Text = "+";
+            btnZoomIn.UseVisualStyleBackColor = false;
+            btnZoomIn.Click += btnZoomIn_Click;
+            // 
+            // btnZoomOut
+            // 
+            btnZoomOut.BackColor = SystemColors.ButtonShadow;
+            btnZoomOut.Location = new Point(1413, 300);
+            btnZoomOut.Name = "btnZoomOut";
+            btnZoomOut.Size = new Size(51, 49);
+            btnZoomOut.TabIndex = 9;
+            btnZoomOut.Text = "-";
+            btnZoomOut.UseVisualStyleBackColor = false;
+            btnZoomOut.Click += btnZoomOut_Click;
+            // 
             // fmAppName
             // 
             AutoScaleDimensions = new SizeF(14F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1485, 981);
+            Controls.Add(btnZoomOut);
+            Controls.Add(btnZoomIn);
+            Controls.Add(panelCanvas);
             Controls.Add(btnSaveFile);
             Controls.Add(btnOpenFile);
             Controls.Add(gbColor);
             Controls.Add(gbLineWidth);
             Controls.Add(gbDiagram);
-            Controls.Add(picCanvas);
             Controls.Add(lblAppName);
             Name = "fmAppName";
             Text = "SimplePaint";
@@ -206,6 +245,7 @@
             gbLineWidth.ResumeLayout(false);
             gbLineWidth.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)trbLineWidth).EndInit();
+            panelCanvas.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
         }
@@ -224,5 +264,8 @@
         private Button btnSaveFile;
         private ComboBox cmbColor;
         private TrackBar trbLineWidth;
+        private Panel panelCanvas;
+        private Button btnZoomOut;
+        private Button btnZoomIn;
     }
 }

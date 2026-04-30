@@ -19,6 +19,8 @@ namespace SimplePaint
         private ToolType currentTool = ToolType.Line;
         private Color currentColor = Color.Black;
         private int currentLineWidth = 2;
+
+        private float zoom = 1.0f;
         public fmAppName()
         {
             InitializeComponent();
@@ -47,7 +49,10 @@ namespace SimplePaint
             trbLineWidth.Value = 5;
             trbLineWidth.ValueChanged += trbLineWidth_ValueChanged;
 
-            btnSaveFile.Click += btnSaveFile_Click;
+            
+
+            btnZoomIn.Click += btnZoomIn_Click;
+            btnZoomOut.Click += btnZoomOut_Click;
         }
 
         private void DrawShape(Graphics g, Pen pen, Point p1, Point p2)
@@ -67,6 +72,14 @@ namespace SimplePaint
             }
         }
 
+        private void ApplyZoom()
+        {
+            picCanvas.Width = (int)(canvasBitmap.Width * zoom);
+            picCanvas.Height = (int)(canvasBitmap.Height * zoom);
+
+            picCanvas.Invalidate();
+        }
+
         private Rectangle GetRectangle(Point p1, Point p2)
         {
             return new Rectangle(
@@ -75,6 +88,19 @@ namespace SimplePaint
             Math.Abs(p1.X - p2.X),
             Math.Abs(p1.Y - p2.Y)
             );
+        }
+
+        private void AdjustCanvasSize(int width, int height)
+        {
+            picCanvas.Width = width;
+            picCanvas.Height = height;
+        }
+
+
+        private void btnZoomIn_Click(object sender, EventArgs e)
+        {
+            zoom += 0.1f;
+            ApplyZoom();
         }
 
 
@@ -92,14 +118,20 @@ namespace SimplePaint
         private void picCanvas_MouseDown(object sender, MouseEventArgs e)
         {
             isDrawing = true;
-            startPoint = e.Location;
+            startPoint = new Point(
+     (int)(e.X / zoom),
+     (int)(e.Y / zoom)
+     );
         }
 
         private void picCanvas_MouseMove(object sender, MouseEventArgs e)
         {
             if (!isDrawing) return;
 
-            endPoint = e.Location;
+            endPoint = new Point(
+     (int)(e.X / zoom),
+     (int)(e.Y / zoom)
+ );
 
             picCanvas.Invalidate();
         }
@@ -109,7 +141,10 @@ namespace SimplePaint
             if (!isDrawing) return;
 
             isDrawing = false;
-            endPoint = e.Location;
+            endPoint = new Point(
+    (int)(e.X / zoom),
+    (int)(e.Y / zoom)
+);
 
             using (Pen pen = new Pen(currentColor, currentLineWidth))
             {
@@ -165,7 +200,7 @@ namespace SimplePaint
 
         private void trbLineWidth_ValueChanged(object sender, EventArgs e)
         {
-           
+
 
             currentLineWidth = trbLineWidth.Value;
         }
@@ -202,6 +237,36 @@ namespace SimplePaint
                         MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
             }
+        }
+
+        private void btnOpenFile_Click(object sender, EventArgs e)
+        {
+            using (OpenFileDialog openDialog = new OpenFileDialog())
+            {
+                openDialog.Filter = "이미지 파일 (*.png;*.jpg;*.bmp)|*.png;*.jpg;*.bmp";
+
+                if (openDialog.ShowDialog() == DialogResult.OK)
+                {
+                    Image img = Image.FromFile(openDialog.FileName);
+
+                    canvasBitmap = new Bitmap(img);
+                    canvasGraphics = Graphics.FromImage(canvasBitmap);
+
+                    picCanvas.Image = canvasBitmap;
+
+                    AdjustCanvasSize(img.Width, img.Height);
+                }
+            }
+        }
+
+        private void btnZoomOut_Click(object sender, EventArgs e)
+        {
+            zoom -= 0.1f;
+
+            if (zoom < 0.1f)
+                zoom = 0.1f;
+
+            ApplyZoom();
         }
     }
 }
