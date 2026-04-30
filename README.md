@@ -12,7 +12,12 @@
 	- Mouse 이벤트를 사용하여 도형 그리기 구현
 	- ComboBox를 사용하여 색상 선택 기능 구현
 	- Trackbar를 사용하여 선 굵기 조절 기능 구현
-	
+	- SaveFileDialog를 사용하여 파일 저장 기능 구현
+    - OpenFileDialog를 사용하여 파일 열기 기능 구현
+    - Zoom In, Zoom Out 버튼을 사용하여 캔버스 확대/축소 기능 구현
+    - AdjustCanvasSize() 메서드를 사용하여 배경 이미지 크기에 맞게 캔버스 크기 조절 기능 구현
+    - ApplyZoom() 메서드를 사용하여 캔버스 확대/축소 적용 기능 구현
+    
 
 
 
@@ -135,6 +140,20 @@
 ## 실행 화면 (과제4)
 - 코드의 실행 스크린샷과 구현 내용 설명
 
-![실행화면](img/screenshot-.png)
+![실행화면](img/screenshot-7.png)
+![실행화면](img/screenshot-6.png)
+![실행화면](img/screenshot-8.png)
+![실행화면](img/screenshot-9.png)
 
 - 구현한 내용 (위 그림 참조)
+    - 파일 열기 버튼을 누르면 원하는 사진을 선택하여 캔버스의 바탕이 되고 그 위에 그림까지 그릴 수 있도록 구현하였다.
+    - 또한 AdjustCanvasSize()메서드를 이용하여 배경으로 선택한 사진이 클 경우 캔버스의 크기가 같이 조정되어 스크롤 바가 생기도록 구현하였다.
+    - 또, ZoomIN, ZoomOut버튼을 만들어 사진의 크기를 확대 또는 축소할 수 있도록 구현하였다. 이때, 버튼을 구현하기 위해 ApplyZoom()이라는 이름의 함수를 새로 만들어 구현하였다.
+        - 함수는 다음과 같다.
+        -  private void ApplyZoom()
+        {
+            picCanvas.Width = (int)(canvasBitmap.Width * zoom);
+            picCanvas.Height = (int)(canvasBitmap.Height * zoom);
+
+            picCanvas.Invalidate();
+        }
