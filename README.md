@@ -8,7 +8,11 @@
 	- Label, PictureBox, ComboBox, Button, Trackbar, GroupBox
 - 사용한 기술과 구현한 기능:
 	- Visual Studio를 이용하여 UI 디자인
-- 
+	- PictureBox를 사용하여 그림판 캔버스 구현
+	- Mouse 이벤트를 사용하여 도형 그리기 구현
+	- ComboBox를 사용하여 색상 선택 기능 구현
+	- Trackbar를 사용하여 선 굵기 조절 기능 구현
+	
 
 
 
@@ -20,6 +24,77 @@
 
 - 구현한 내용 (위 그림 참조)
 	- UI 구성: Label, PictureBox, ComboBox, Button, Trackbar, GroupBox를 사용하여 직관적인 인터페이스 구성
-	- 도형 선택: ComboBox를 통해 사용자가 색상을 선택할 수 있도록 구현
-	- 선 굵기 조절: Trackbar를 사용하여 선의 굵기를 조절할 수 있도록 구현
+	- 도형 선택: ComboBox를 통해 사용자가 색상을 선택할 수 있도록 구성
+	- 선 굵기 조절: Trackbar를 사용하여 선의 굵기를 조절할 수 있도록 구성
 	- 파일 열기, 저장 버튼을 구성함
+
+
+
+
+## 실행 화면 (과제2)
+- 코드의 실행 스크린샷과 구현 내용 설명
+
+![실행화면](img/screenshot-2.png)
+
+- 구현한 내용 (위 그림 참조)
+	- Mouse 이벤트를 활용하여 PictureBox에 직선, 사각형, 원을 그릴 수 있도록 구현: GetRectangle이라는 함수를 만들고 마우스 이벤트 핸들러들을 이용하여 모든 도형을 시작과 끝점을 지정해 그릴 수 있도록 구현했다.
+		- 함수는 다음과 같다
+		- private Rectangle GetRectangle(Point p1, Point p2)
+        {
+            return new Rectangle(
+            Math.Min(p1.X, p2.X),
+            Math.Min(p1.Y, p2.Y),
+            Math.Abs(p1.X - p2.X),
+            Math.Abs(p1.Y - p2.Y)
+            );
+        }
+	- 선택한 색상과 선 굵기를 적용하여 도형을 그릴 수 있도록 구현, 이떄 기본값 5, 최소값 1, 최대값 10으로 설정하였으며, 색상은 switch문을 이용하여 ComboBox에서 선택한 색상에 따라 도형의 색상을 변경할 수 있도록 구현했다.
+		- 각각의 코드는 다음과 같다.
+		- (색상)
+        - private void cmbColor_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            switch (cmbColor.SelectedIndex)
+            {
+                case 0: // Black 검정
+                    currentColor = Color.Black;
+                    break;
+                case 1: // Red 빨강
+                    currentColor = Color.Red;
+                    break;
+                case 2: // Blue 파랑
+                    currentColor = Color.Blue;
+                    break;
+                case 3: // Green 녹색
+                    currentColor = Color.Green;
+                    break;
+                default:
+                    currentColor = Color.Black;
+                    break;
+            }
+        }
+        - (선 굵기)
+        - private void trbLineWidth_ValueChanged(object sender, EventArgs e)
+        {
+            currentLineWidth = trbLineWidth.Value;
+        }
+        - (각각의 기본값들은 맨 윗줄에 변수로 지정되어있다.)
+
+
+
+
+## 실행 화면 (과제3)
+- 코드의 실행 스크린샷과 구현 내용 설명
+
+![실행화면](img/screenshot-.png)
+
+- 구현한 내용 (위 그림 참조)
+
+
+
+
+## 실행 화면 (과제4)
+- 코드의 실행 스크린샷과 구현 내용 설명
+
+![실행화면](img/screenshot-.png)
+
+- 구현한 내용 (위 그림 참조)

@@ -38,14 +38,14 @@
             gbColor = new GroupBox();
             cmbColor = new ComboBox();
             gbLineWidth = new GroupBox();
+            trbLineWidth = new TrackBar();
             btnOpenFile = new Button();
             btnSaveFile = new Button();
-            trackBar1 = new TrackBar();
             ((System.ComponentModel.ISupportInitialize)picCanvas).BeginInit();
             gbDiagram.SuspendLayout();
             gbColor.SuspendLayout();
             gbLineWidth.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)trackBar1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)trbLineWidth).BeginInit();
             SuspendLayout();
             // 
             // lblAppName
@@ -68,6 +68,10 @@
             picCanvas.Size = new Size(1432, 620);
             picCanvas.TabIndex = 1;
             picCanvas.TabStop = false;
+            picCanvas.Paint += picCanvas_Paint;
+            picCanvas.MouseDown += picCanvas_MouseDown;
+            picCanvas.MouseMove += picCanvas_MouseMove;
+            picCanvas.MouseUp += picCanvas_MouseUp;
             // 
             // gbDiagram
             // 
@@ -93,7 +97,7 @@
             btnCircle.Text = "원";
             btnCircle.TextAlign = ContentAlignment.BottomCenter;
             btnCircle.UseVisualStyleBackColor = true;
-            btnCircle.Click += button3_Click;
+            btnCircle.Click += btnCircle_Click;
             // 
             // btnLine
             // 
@@ -106,6 +110,7 @@
             btnLine.Text = "직선";
             btnLine.TextAlign = ContentAlignment.BottomCenter;
             btnLine.UseVisualStyleBackColor = true;
+            btnLine.Click += btnLine_Click;
             // 
             // btnRectangle
             // 
@@ -118,6 +123,7 @@
             btnRectangle.Text = "사각형";
             btnRectangle.TextAlign = ContentAlignment.BottomCenter;
             btnRectangle.UseVisualStyleBackColor = true;
+            btnRectangle.Click += btnRectangle_Click;
             // 
             // gbColor
             // 
@@ -137,16 +143,25 @@
             cmbColor.Name = "cmbColor";
             cmbColor.Size = new Size(209, 40);
             cmbColor.TabIndex = 7;
+            cmbColor.SelectedIndexChanged += cmbColor_SelectedIndexChanged;
             // 
             // gbLineWidth
             // 
-            gbLineWidth.Controls.Add(trackBar1);
+            gbLineWidth.Controls.Add(trbLineWidth);
             gbLineWidth.Location = new Point(765, 130);
             gbLineWidth.Name = "gbLineWidth";
             gbLineWidth.Size = new Size(323, 164);
             gbLineWidth.TabIndex = 3;
             gbLineWidth.TabStop = false;
             gbLineWidth.Text = "선 두께";
+            // 
+            // trbLineWidth
+            // 
+            trbLineWidth.Location = new Point(30, 68);
+            trbLineWidth.Name = "trbLineWidth";
+            trbLineWidth.Size = new Size(260, 90);
+            trbLineWidth.TabIndex = 8;
+            trbLineWidth.ValueChanged += trbLineWidth_ValueChanged;
             // 
             // btnOpenFile
             // 
@@ -169,13 +184,7 @@
             btnSaveFile.TabIndex = 6;
             btnSaveFile.Text = "저장";
             btnSaveFile.UseVisualStyleBackColor = false;
-            // 
-            // trackBar1
-            // 
-            trackBar1.Location = new Point(30, 68);
-            trackBar1.Name = "trackBar1";
-            trackBar1.Size = new Size(260, 90);
-            trackBar1.TabIndex = 8;
+            btnSaveFile.Click += btnSaveFile_Click;
             // 
             // fmAppName
             // 
@@ -196,7 +205,7 @@
             gbColor.ResumeLayout(false);
             gbLineWidth.ResumeLayout(false);
             gbLineWidth.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)trackBar1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)trbLineWidth).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -214,6 +223,6 @@
         private Button btnOpenFile;
         private Button btnSaveFile;
         private ComboBox cmbColor;
-        private TrackBar trackBar1;
+        private TrackBar trbLineWidth;
     }
 }
