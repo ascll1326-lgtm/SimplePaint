@@ -85,9 +85,49 @@
 ## 실행 화면 (과제3)
 - 코드의 실행 스크린샷과 구현 내용 설명
 
-![실행화면](img/screenshot-.png)
+![실행화면](img/screenshot-3.png)
+![실행화면](img/screenshot-4.png)
+![실행화면](img/screenshot-5.png)
 
 - 구현한 내용 (위 그림 참조)
+    - 파일 저장 이벤트를 연결하기 위해 btnSaveFile.Click += btnSaveFile_Click;코드를 추가하여 btnSaveFile_Click 이벤트 핸들러를 연결하였다.
+    - SaveFileDialog 사용하여 파일 저장 위치와 파일 이름을 사용자가 직접 선택할 수 있도록 했고 파일을 저장할 때 사용자가 png, jpg, bmp 형식 중 선택할 수 있도록 구현하였다.
+    - switch문을 이용하여 선택한 파일 형식에 따라 ImageFormat형식이 바뀌도록 구현하였다.
+    - 코드는 다음과 같다.
+        -  private void btnSaveFile_Click(object sender, EventArgs e)
+        {
+            using (SaveFileDialog saveDialog = new SaveFileDialog())
+            {
+                saveDialog.Title = "그림 저장";
+                saveDialog.Filter = "PNG 파일 (*.png)|*.png|JPEG 파일 (*.jpg)|*.jpg|BMP 파일 (*.bmp)|*.bmp";
+                saveDialog.DefaultExt = "png";
+                saveDialog.FilterIndex = 1;
+
+                if (saveDialog.ShowDialog() == DialogResult.OK)
+                {
+                    ImageFormat format = ImageFormat.Png;
+
+                    switch (saveDialog.FilterIndex)
+                    {
+                        case 1:
+                            format = ImageFormat.Png;
+                            break;
+                        case 2:
+                            format = ImageFormat.Jpeg;
+                            break;
+                        case 3:
+                            format = ImageFormat.Bmp;
+                            break;
+                    }
+
+                    canvasBitmap.Save(saveDialog.FileName, format);
+
+                    MessageBox.Show("그림이 저장되었습니다.", "저장 완료",
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+            }
+        }
+    
 
 
 
