@@ -1,10 +1,20 @@
 namespace SimplePaint
 {
-    public partial class Form1 : Form
+    public partial class fmAppName : Form
     {
-        public Form1()
+        public fmAppName()
         {
             InitializeComponent();
+        }
+
+        private void groupBox1_Enter(object sender, EventArgs e)
+        {
+
+        }
+
+        private void button3_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
